@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontoweise – CSV Kontoauszug Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Finanz-Automation</p>
+        <h1>Kontoauszüge importieren, kategorisieren & auswerten.</h1>
+        <p class="lede">Lade deinen CSV-Kontoauszug hoch und erhalte sofort saubere Kategorien, Kennzahlen und Insights – ganz ohne Excel-Formeln.</p>
+        <div class="hero-actions">
+          <label class="button primary" for="file-input">CSV hochladen</label>
+          <button class="button ghost" id="demo-button">Demo-Daten laden</button>
+          <input type="file" id="file-input" accept=".csv" hidden />
+        </div>
+        <p class="hint">Unterstützt gängige CSV-Formate der Banken, Trennzeichen “,” oder “;” sowie Dezimaltrennzeichen “.” oder “,”.</p>
+      </div>
+      <div class="hero-card">
+        <div class="card-title">Status</div>
+        <div class="status-grid">
+          <div>
+            <p class="label">Transaktionen</p>
+            <p class="value" id="stat-count">0</p>
+          </div>
+          <div>
+            <p class="label">Einnahmen</p>
+            <p class="value" id="stat-income">€ 0</p>
+          </div>
+          <div>
+            <p class="label">Ausgaben</p>
+            <p class="value" id="stat-expense">€ 0</p>
+          </div>
+          <div>
+            <p class="label">Saldo</p>
+            <p class="value" id="stat-balance">€ 0</p>
+          </div>
+        </div>
+        <div class="category-overview" id="category-overview"></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Import</p>
+            <h2>CSV einlesen & automatisch zuordnen</h2>
+            <p class="hint">Pflichtspalten: Datum, Verwendungszweck/Beschreibung, Betrag. Optional: Kategorie.</p>
+          </div>
+          <div class="toggle">
+            <input type="checkbox" id="auto-categorize" checked />
+            <label for="auto-categorize">Automatische Kategorisierung aktiv</label>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table id="transactions-table">
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Beschreibung</th>
+                <th>Betrag</th>
+                <th>Kategorie</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <tr class="placeholder">
+                <td colspan="4">Lade eine CSV-Datei oder verwende die Demo-Daten, um hier Transaktionen zu sehen.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel insights">
+        <div>
+          <p class="eyebrow">Insights</p>
+          <h2>Hervorhebungen & Regeln</h2>
+          <p class="hint">Schlagwörter wie „Miete“, „Gehalt“, „Rewe“, „Amazon“ oder IBAN/Empfänger helfen bei der Zuordnung.</p>
+        </div>
+        <div class="rules" id="rules-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
